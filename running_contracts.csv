@@ -1,0 +1,10 @@
+SN,Contract Name,Vendor Name,Vendor Code,WO number,WO Date,Expiry date,EIC name and design.,SIC name and design.
+1,Vertiv UPS CAMC,Vertiv ,3,60,13/01/25,13/01/2027,NP,RKV
+2,Uniline UPS CAMC,Uniline,6,120,14/01/25,13/01/2028,NP,RKV
+3,Socomec UPS CAMC,Socomec,9,180,15/01/25,13/01/2029,NP,RKV
+4,Eaton UPS CAMC,Eaton,12,240,16/01/25,13/01/2030,NP,RKV
+5,Fuji UPS CAMC,Fuji,15,300,17/01/25,13/01/2031,NP,RKV
+6,Honeywell ACS CAMC,Honeywell,18,360,18/01/25,13/01/2032,NP,RKV
+7,Kyrystalvision XBIS CAMC,Krystalvision,21,420,19/01/25,13/01/2033,NP,RKV
+8,AV_VC O&M Contract,Khalil,24,480,20/01/25,13/01/2034,NP,RKV
+9,Servo ARC,Mitali,27,540,21/01/25,13/01/2035,NP,RKV

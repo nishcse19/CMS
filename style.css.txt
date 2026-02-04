@@ -1,0 +1,89 @@
+// Load contract data from CSV file
+async function loadContracts() {
+  try {
+    const response = await fetch('running_contracts.csv');
+    const text = await response.text();
+    
+    // Parse CSV manually (simple method)
+    const lines = text.split('\n').slice(1); // Skip header
+    const contracts = [];
+
+    lines.forEach(line => {
+      if (!line.trim()) return;
+      const cols = line.split(',');
+      const name = cols[1] || 'Unknown';
+      const id = cols[0] || 'unknown';
+      const startDate = cols[2] || '';
+      const endDate = cols[3] || '';
+      const status = cols[4] || '';
+      const fileName = cols[5] || '';
+
+      contracts.push({
+        id,
+        name,
+        startDate,
+        endDate,
+        status,
+        fileName
+      });
+    });
+
+    return contracts;
+  } catch (error) {
+    console.error("Error loading CSV:", error);
+    alert("Failed to load contract data.");
+    return [];
+  }
+}
+
+// Populate the main page
+document.addEventListener('DOMContentLoaded', async () => {
+  const contractList = document.getElementById('contractList');
+
+  const contracts = await loadContracts();
+
+  contracts.forEach(contract => {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = `contract-details.html?id=${contract.id}`;
+    link.textContent = contract.name;
+    li.appendChild(link);
+    contractList.appendChild(li);
+  });
+
+  // Show details on detail page
+  const urlParams = new URLSearchParams(window.location.search);
+  const contractId = urlParams.get('id');
+
+  if (contractId) {
+    const detailSection = document.getElementById('detailsSection');
+    const downloadLink = document.getElementById('downloadLink');
+    const contractName = document.getElementById('contractName');
+
+    const contract = contracts.find(c => c.id === contractId);
+
+    if (contract) {
+      contractName.textContent = contract.name;
+
+      detailSection.innerHTML = `
+        <p><strong>Contract ID:</strong> ${contract.id}</p>
+        <p><strong>Status:</strong> <span style="color: ${contract.status === 'Active' ? '#28a745' : '#dc3545'}">${contract.status}</span></p>
+        <p><strong>Start Date:</strong> ${contract.startDate}</p>
+        <p><strong>End Date:</strong> ${contract.endDate}</p>
+        <p><strong>Notes:</strong> This contract includes regular maintenance checks, spare parts replacement, and emergency support.</p>
+      `;
+
+      if (contract.fileName) {
+        const fileUrl = `uploads/${contract.fileName}`;
+        downloadLink.innerHTML = `
+          <a href="${fileUrl}" target="_blank">📄 Download ${contract.fileName}</a>
+        `;
+      } else {
+        downloadLink.innerHTML = `<em>No file attached.</em>`;
+      }
+    } else {
+      detailSection.innerHTML = "<p>Contract not found.</p>";
+      downloadLink.innerHTML = "";
+    }
+  }
+});
